@@ -1,0 +1,84 @@
+<view class="container">
+  <!-- 录入方式切换 -->
+  <view class="mode-tabs">
+    <view class="mode-tab {{inputMode === 'ocr' ? 'active' : ''}}" bindtap="switchMode" data-mode="ocr">📷 拍照识别</view>
+    <view class="mode-tab {{inputMode === 'voice' ? 'active' : ''}}" bindtap="switchMode" data-mode="voice">🎤 语音输入</view>
+    <view class="mode-tab {{inputMode === 'manual' ? 'active' : ''}}" bindtap="switchMode" data-mode="manual">✏️ 手动填写</view>
+  </view>
+
+  <!-- 语音输入 -->
+  <view class="voice-section" wx:if="{{inputMode === 'voice'}}">
+    <text class="voice-hint">长按说出物品名称和有效期</text>
+    <view class="voice-btn {{recording ? 'recording' : ''}}" bindtouchstart="startVoice" bindtouchend="stopVoice">🎤</view>
+    <text class="voice-tip">例如："牛奶，2026年4月1日"</text>
+  </view>
+
+  <!-- OCR拍照 -->
+  <view class="ocr-section" wx:if="{{inputMode === 'ocr'}}">
+    <view class="ocr-preview" bindtap="takePhoto">
+      <text class="ocr-icon">📷</text>
+      <text class="ocr-text">点击拍摄有效期标签</text>
+    </view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="card form-card">
+    <!-- 图标选择 -->
+    <view class="input-row" bindtap="toggleIconPicker">
+      <text class="input-label">图标</text>
+      <view class="input-right">
+        <text class="selected-icon">{{form.icon}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 图标选择器 -->
+    <view class="icon-picker" wx:if="{{showIconPicker}}">
+      <view class="icon-item" wx:for="{{icons}}" wx:key="*this" bindtap="onIconTap" data-icon="{{item}}">{{item}}</view>
+    </view>
+
+    <view class="input-row">
+      <text class="input-label">物品名称</text>
+      <input class="input-field" placeholder="请输入物品名称" value="{{form.name}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="input-row">
+      <text class="input-label">分类</text>
+      <scroll-view class="category-scroll" scroll-x>
+        <view class="category-list">
+          <view
+            class="category-tag {{form.category === item ? 'active' : ''}}"
+            wx:for="{{categories}}"
+            wx:key="*this"
+            bindtap="onCategoryTap"
+            data-val="{{item}}"
+          >{{item}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="input-row">
+      <text class="input-label">有效期</text>
+      <picker mode="date" value="{{form.expireDate}}" bindchange="onDateChange">
+        <view class="input-right">
+          <text class="{{form.expireDate ? 'input-val' : 'input-placeholder'}}">
+            {{form.expireDate || '请选择日期'}}
+          </text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="input-row">
+      <text class="input-label">提前提醒</text>
+      <picker mode="selector" range="{{[3,7,14,30]}}" bindchange="onRemindChange">
+        <view class="input-right">
+          <text class="input-val">提前 {{form.remindDays}} 天</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="submit">保存物品</view>
+</view>

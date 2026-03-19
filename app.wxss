@@ -1,0 +1,24 @@
+/* 全局样式 */
+page {
+  background: #f7f7f7;
+  font-family: -apple-system, 'PingFang SC', sans-serif;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12rpx;
+  margin: 24rpx;
+  padding: 0 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+
+.submit-btn {
+  margin: 32rpx;
+  background: #07c160;
+  color: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+}
